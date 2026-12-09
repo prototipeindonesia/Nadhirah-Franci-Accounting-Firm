@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b50">
+  <meta name="description" content="Nadhirah & Franci Accounting Firm menyediakan layanan akuntansi, pembukuan, pelaporan keuangan, dan konsultasi bisnis.">
+  <title>NFaF | Nadhirah & Franci Accounting Firm</title>
+  <style>
+    :root {
+      --navy:#102b50; --navy2:#183d68; --gold:#eabf45; --gold2:#f5d77e;
+      --white:#fff; --ink:#1d2b3a; --muted:#66758a; --soft:#f4f7fb;
+      --line:#e4eaf1; --shadow:0 16px 45px rgba(16,43,80,.10);
+      --radius:20px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    .container{width:min(1140px,calc(100% - 40px));margin:auto}
+    .topbar{background:#0b203b;color:#dce6f2;font-size:12px;padding:8px 0}
+    .topbar .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;min-width:0}
+    .brand img{width:48px;height:48px;object-fit:contain}
+    .brand-mark{width:48px;height:48px;border-radius:14px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:900;font-size:17px}
+    .brand-name{font-weight:850;color:var(--navy);font-size:14px;line-height:1.2}
+    .brand-name small{display:block;font-weight:600;letter-spacing:1.3px;font-size:9px;color:var(--muted);margin-top:4px}
+    .navlinks{display:flex;align-items:center;gap:22px;font-size:13px;font-weight:700;color:#34465d}
+    .navlinks a:hover{color:#b88b17}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:12px 19px;font-weight:800;font-size:13px;transition:.2s}
+    .nav-cta,.btn-gold{background:var(--gold);color:#172b46}
+    .nav-cta:hover,.btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
+    .btn-navy{background:var(--navy);color:white}
+    .btn-navy:hover{background:var(--navy2);transform:translateY(-2px)}
+    .btn-outline{border:1px solid rgba(255,255,255,.45);color:white;background:transparent}
+    .menu-btn{display:none;border:1px solid var(--line);background:white;border-radius:12px;padding:9px 12px;color:var(--navy);font-size:20px}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#0d2544 0%,#153d68 68%,#1a4b78 100%);color:white;padding:88px 0 82px}
+    .hero:before{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(234,191,69,.20);border-radius:50%;right:-150px;top:-210px;box-shadow:0 0 0 55px rgba(234,191,69,.035),0 0 0 110px rgba(234,191,69,.025)}
+    .hero-grid{position:relative;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:55px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--gold2);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+    .eyebrow:before{content:"";width:25px;height:2px;background:var(--gold)}
+    h1{font-size:clamp(38px,5.2vw,64px);line-height:1.08;letter-spacing:-2px;margin:18px 0}
+    h1 span{color:var(--gold)}
+    .hero p{color:#d8e2ef;max-width:610px;font-size:16px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .hero-note{font-size:11px!important;color:#bdcde0!important;margin-top:24px}
+    .hero-card{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:28px;padding:28px;backdrop-filter:blur(10px);box-shadow:0 25px 70px rgba(0,0,0,.18)}
+    .hero-card .seal{width:66px;height:66px;border-radius:20px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:27px;font-weight:900;margin-bottom:20px}
+    .hero-card h3{font-size:21px;margin:0 0 8px}
+    .hero-card p{font-size:13px;margin:0;color:#dce6f2}
+    .license{border-top:1px solid rgba(255,255,255,.2);margin-top:22px;padding-top:18px;font-size:12px;color:#e8edf5}
+    .license strong{display:block;color:var(--gold2);font-size:13px;margin-bottom:4px}
+    .trust{background:#fff;border-bottom:1px solid var(--line)}
+    .trust-grid{display:grid;grid-template-columns:repeat(3,1fr);padding:22px 0;gap:18px}
+    .trust-item{display:flex;align-items:center;justify-content:center;gap:12px;text-align:left}
+    .trust-icon{width:40px;height:40px;border-radius:13px;background:#fff7df;color:#8b6810;display:grid;place-items:center;font-size:18px}
+    .trust-item strong{display:block;font-size:12px;color:var(--navy)}
+    .trust-item small{display:block;color:var(--muted);font-size:10px}
+    section{padding:82px 0}
+    .section-head{text-align:center;max-width:690px;margin:0 auto 42px}
+    .kicker{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#a47a13;font-weight:900}
+    h2{font-size:clamp(28px,3.5vw,40px);line-height:1.2;letter-spacing:-1px;color:var(--navy);margin:10px 0 12px}
+    .section-head p{color:var(--muted);margin:0}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+    .about-visual{min-height:340px;border-radius:28px;background:linear-gradient(145deg,#102b50,#1c4a78);padding:35px;color:white;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+    .about-visual:after{content:"NFaF";position:absolute;font-size:130px;font-weight:950;color:rgba(255,255,255,.055);right:-12px;bottom:-35px;letter-spacing:-10px}
+    .about-visual .big{font-size:43px;color:var(--gold);font-weight:900;line-height:1}
+    .about-visual p{max-width:260px;color:#dbe5f0;font-size:14px}
+    .about-copy p{color:var(--muted)}
+    .checkline{display:flex;gap:10px;align-items:flex-start;margin:13px 0;font-size:14px;font-weight:650}
+    .checkline b{color:#b88b17}
+    .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .service-card,.tool-card,.article-card{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:white;transition:.22s}
+    .service-card:hover,.tool-card:hover,.article-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#e9d18d}
+    .service-icon{width:48px;height:48px;border-radius:15px;background:#fff6db;color:#916c12;display:grid;place-items:center;font-size:22px;margin-bottom:18px}
+    .service-card h3,.tool-card h3,.article-card h3{font-size:17px;color:var(--navy);margin:0 0 8px}
+    .service-card p,.tool-card p,.article-card p{font-size:13px;color:var(--muted);margin:0 0 14px}
+    .learn{font-size:12px;font-weight:850;color:#9a7415}
+    .soft{background:var(--soft)}
+    .tools-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .tool-card{padding:27px}
+    .tool-card .service-icon{margin-bottom:14px}
+    .tool-card label,.form label{display:block;font-size:12px;font-weight:800;color:#33465c;margin:13px 0 6px}
+    input,select,textarea{width:100%;border:1px solid #d9e1eb;border-radius:12px;padding:12px 13px;background:#fff;color:var(--ink);outline:none}
+    input:focus,select:focus,textarea:focus{border-color:#c49b2c;box-shadow:0 0 0 3px rgba(234,191,69,.15)}
+    textarea{min-height:95px;resize:vertical}
+    .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .result{margin-top:14px;padding:14px;border-radius:13px;background:#f5f8fc;border:1px solid var(--line);font-size:13px}
+    .result strong{color:var(--navy)}
+    .checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+    .check-option{display:flex;gap:9px;align-items:flex-start;padding:11px;border:1px solid var(--line);border-radius:12px;font-size:12px;background:white}
+    .check-option input{width:auto;margin-top:3px;accent-color:#b88b17}
+    .progress{height:9px;background:#e6ebf2;border-radius:20px;overflow:hidden;margin:10px 0}
+    .progress span{display:block;height:100%;background:var(--gold);width:0;transition:.2s}
+    .booking-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;align-items:start}
+    .booking-info{background:var(--navy);color:white;border-radius:24px;padding:30px}
+    .booking-info h3{font-size:25px;margin:0 0 12px}
+    .booking-info p{font-size:13px;color:#d4dfec}
+    .contact-line{padding:13px 0;border-top:1px solid rgba(255,255,255,.17);font-size:13px}
+    .form{background:white;border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+    .form button{margin-top:17px;width:100%}
+    .articles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .article-tag{font-size:10px;font-weight:900;color:#9a7415;letter-spacing:1px;text-transform:uppercase}
+    .article-card{padding:0;overflow:hidden}
+    .article-art{height:125px;background:linear-gradient(135deg,#102b50,#275985);display:grid;place-items:center;color:var(--gold);font-size:38px}
+    .article-body{padding:21px}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .contact-card{padding:25px;border:1px solid var(--line);border-radius:20px}
+    .contact-card h3{color:var(--navy);margin:0 0 12px}
+    .contact-card p{font-size:13px;color:var(--muted);margin:8px 0}
+    .map-box{background:#edf2f7;border-radius:20px;min-height:220px;display:grid;place-items:center;text-align:center;padding:25px;color:var(--navy)}
+    footer{background:#0b203b;color:#d8e2ef;padding:48px 0 22px}
+    .footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:35px}
+    footer h3,footer h4{color:white;margin-top:0}
+    footer p,footer a{font-size:12px;color:#bdc9d8}
+    footer a:hover{color:var(--gold)}
+    .copyright{border-top:1px solid rgba(255,255,255,.15);margin-top:30px;padding-top:18px;font-size:11px;color:#aebdce}
+    .wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:56px;height:56px;border-radius:50%;background:#1eaa63;color:white;display:grid;place-items:center;font-size:25px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+    .chat-toggle{position:fixed;right:20px;bottom:88px;z-index:60;border:0;border-radius:50%;width:54px;height:54px;background:var(--gold);color:var(--navy);font-size:23px;box-shadow:0 10px 30px rgba(0,0,0,.17)}
+    .chat-panel{position:fixed;right:20px;bottom:153px;width:min(340px,calc(100vw - 40px));background:white;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);z-index:59;overflow:hidden;display:none}
+    .chat-panel.open{display:block}
+    .chat-head{background:var(--navy);color:white;padding:15px 18px;font-weight:850}
+    .chat-body{padding:15px;max-height:290px;overflow:auto;font-size:13px}
+    .bubble{background:#f1f5f9;border-radius:13px;padding:10px 12px;margin:8px 0;max-width:92%}
+    .quick-questions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+    .quick-questions button{border:1px solid #dbe3ed;background:white;border-radius:99px;padding:7px 10px;font-size:11px;color:var(--navy)}
+    .chat-input{display:flex;padding:10px;border-top:1px solid var(--line);gap:7px}
+    .chat-input input{padding:9px}
+    .chat-input button{border:0;background:var(--gold);color:var(--navy);border-radius:10px;padding:0 13px;font-weight:900}
+    .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#102b50;color:white;padding:12px 18px;border-radius:12px;font-size:12px;z-index:100;transition:.25s}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:900px){.navlinks{gap:12px;font-size:11px}.nav-cta{padding:10px 13px}.hero-grid{gap:28px}.service-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:720px){
+      .container{width:min(100% - 30px,560px)}
+      .topbar .container{justify-content:center;text-align:center}
+      .nav{height:68px}.menu-btn{display:block}.nav-cta{display:none}
+      .navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:white;padding:15px 22px 22px;border-bottom:1px solid var(--line);box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:0}
+      .navlinks.open{display:flex}.navlinks a{padding:11px 0;border-bottom:1px solid #f0f2f5;font-size:13px}
+      .hero{padding:65px 0 55px}.hero-grid,.about-grid,.booking-wrap,.contact-grid{grid-template-columns:1fr}
+      .hero-card{max-width:440px}.trust-grid{grid-template-columns:1fr;gap:13px}.trust-item{justify-content:flex-start}
+      section{padding:62px 0}.service-grid,.tools-grid,.articles{grid-template-columns:1fr}
+      .about-visual{min-height:260px}.footer-grid{grid-template-columns:1fr;gap:20px}
+      .checklist{grid-template-columns:1fr}.field-row{grid-template-columns:1fr}
+      h1{letter-spacing:-1.5px}.section-head{margin-bottom:30px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <span>✦ Kantor Jasa Akuntan Profesional</span>
+      <span>Maros, Sulawesi Selatan · +62 813 4260 7637</span>
+    </div>
+  </div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#beranda" aria-label="NFaF beranda">
+        <img src="logonfaf.png" alt="Logo NFaF" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <span class="brand-mark" style="display:none">NFaF</span>
+        <span class="brand-name">NADHIRAH & FRANCI<small>ACCOUNTING FIRM</small></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+      <nav class="navlinks" id="navlinks">
+        <a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#layanan">Layanan</a>
+        <a href="#tools">Tools</a><a href="#artikel">Edukasi</a><a href="#kontak">Kontak</a>
+      </nav>
+      <a class="nav-cta" href="#booking">Konsultasi Sekarang ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Your Trusted Accounting Partner</div>
+          <h1>Solusi Akuntansi Profesional untuk <span>Pertumbuhan Bisnis</span> Anda.</h1>
+          <p>Nadhirah & Franci Accounting Firm hadir membantu kebutuhan akuntansi, pembukuan, pelaporan keuangan, dan konsultasi bisnis dengan pendekatan profesional dan berorientasi pada kebutuhan Anda.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#booking">Jadwalkan Konsultasi ↗</a>
+            <a class="btn btn-outline" href="#layanan">Jelajahi Layanan</a>
+          </div>
+          <p class="hero-note">Kantor Jasa Akuntan · Terdaftar di Kementerian Keuangan Republik Indonesia</p>
+        </div>
+        <aside class="hero-card">
+          <div class="seal">NFaF</div>
+          <h3>Beyond Accounting, Towards Better Business.</h3>
+          <p>Partner terpercaya untuk mendukung pengelolaan informasi keuangan dan kebutuhan bisnis Anda.</p>
+          <div class="license"><strong>LEGALITAS USAHA</strong>Izin Usaha KJA No. 829/MK/SK.5/2026</div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="trust">
+      <div class="container trust-grid">
+        <div class="trust-item"><span class="trust-icon">✓</span><div><strong>Identitas & Legalitas</strong><small>Informasi usaha ditampilkan transparan</small></div></div>
+        <div class="trust-item"><span class="trust-icon">▤</span><div><strong>Solusi Akuntansi</strong><small>Layanan sesuai kebutuhan bisnis</small></div></div>
+        <div class="trust-item"><span class="trust-icon">⌖</span><div><strong>Berbasis di Maros</strong><small>Sulawesi Selatan, Indonesia</small></div></div>
+      </div>
+    </div>
+
+    <section id="tentang">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <div><div class="eyebrow">About NFaF</div><div class="big">NFaF.</div><p>Professional Accounting. Trusted Advisory. Digital Experience.</p></div>
+          <div style="font-size:12px;color:#d8e2ef">NADHIRAH & FRANCI ACCOUNTING FIRM</div>
+        </div>
+        <div class="about-copy">
+          <div class="kicker">Tentang Kami</div>
+          <h2>Mitra Akuntansi untuk Keputusan Bisnis yang Lebih Baik.</h2>
+          <p>Nadhirah & Franci Accounting Firm (NFaF) merupakan Kantor Jasa Akuntan yang menyediakan dukungan layanan akuntansi dan konsultasi sesuai kebutuhan klien. Kami mengedepankan ketelitian, komunikasi yang jelas, dan pendekatan layanan yang profesional.</p>
+          <div class="checkline"><b>✓</b><span>Pendekatan layanan berdasarkan kebutuhan klien.</span></div>
+          <div class="checkline"><b>✓</b><span>Informasi layanan dan proses konsultasi yang mudah diakses.</span></div>
+          <div class="checkline"><b>✓</b><span>Komitmen pada kerahasiaan dan profesionalisme.</span></div>
+          <a class="btn btn-navy" href="#kontak" style="margin-top:15px">Hubungi Kami ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft" id="layanan">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Layanan Kami</div><h2>Dukungan Profesional untuk Kebutuhan Keuangan Anda</h2><p>Hubungi tim NFaF untuk mendiskusikan ruang lingkup layanan dan kebutuhan spesifik bisnis Anda.</p></div>
+        <div class="service-grid">
+          <article class="service-card"><div class="service-icon">▤</div><h3>Pembukuan</h3><p>Dukungan pencatatan transaksi dan penataan administrasi keuangan usaha.</p><a class="learn" href="#booking">Diskusikan layanan →</a></article>
+          <article class="service-card"><div class="service-icon">▥</div><h3>Penyusunan Laporan Keuangan</h3><p>Pendampingan penyusunan laporan keuangan sesuai kebutuhan dan ruang lingkup penugasan.</p><a class="learn" href="#booking">Diskusikan layanan →</a></article>
+          <article class="service-card"><div class="service-icon">％</div><h3>Konsultasi Perpajakan</h3><p>Konsultasi dan pendampingan terkait administrasi serta kebutuhan perpajakan.</p><a class="learn" href="#booking">Diskusikan layanan →</a></article>
+          <article class="service-card"><div class="service-icon">⌁</div><h3>Konsultasi Akuntansi</h3><p>Diskusi mengenai pencatatan, pelaporan, dan penerapan praktik akuntansi.</p><a class="learn" href="#booking">Diskusikan layanan →</a></article>
+          <article class="service-card"><div class="service-icon">▦</div><h3>Review & Evaluasi</h3><p>Penelaahan informasi atau proses keuangan sesuai kesepakatan dan batas penugasan.</p><a class="learn" href="#booking">Diskusikan layanan →</a></article>
+          <article class="service-card"><div class="service-icon">↗</div><h3>Konsultasi Bisnis</h3><p>Pendampingan diskusi informasi keuangan untuk mendukung pengelolaan usaha.</p><a class="learn" href="#booking">Diskusikan layanan →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="container">
+        <div class="section-head"><div class="kicker">NFaF Digital Tools</div><h2>Mulai dari Sini, Kenali Kebutuhan Anda</h2><p>Gunakan alat bantu awal berikut. Hasilnya bersifat informatif dan bukan pengganti konsultasi profesional.</p></div>
+        <div class="tools-grid">
+          <div class="tool-card">
+            <div class="service-icon">☑</div><h3>Checklist Dokumen</h3><p>Pilih layanan dan tandai dokumen yang sudah Anda siapkan.</p>
+            <label for="serviceSelect">Jenis kebutuhan layanan</label>
+            <select id="serviceSelect">
+              <option>Pembukuan dan Laporan Keuangan</option><option>Konsultasi Perpajakan</option><option>Konsultasi Akuntansi</option><option>Konsultasi Bisnis</option>
+            </select>
+            <div class="checklist" id="docChecklist"></div>
+            <div class="progress"><span id="progressBar"></span></div>
+            <div class="result" id="checkResult">0 dokumen ditandai.</div>
+            <button class="btn btn-navy" id="sendChecklist" type="button">Kirim Checklist via WhatsApp</button>
+          </div>
+          <div class="tool-card">
+            <div class="service-icon">％</div><h3>Kalkulator Simulasi Pajak</h3><p>Simulasi aritmetika berdasarkan nilai dasar dan tarif yang Anda masukkan sendiri. Bukan penentuan tarif pajak resmi.</p>
+            <label for="taxBase">Nilai dasar (Rp)</label><input id="taxBase" type="number" min="0" placeholder="Contoh: 10000000">
+            <label for="taxRate">Tarif simulasi (%)</label><input id="taxRate" type="number" min="0" max="100" step="0.01" value="11">
+            <button class="btn btn-navy" id="calcTax" type="button" style="margin-top:14px">Hitung Simulasi</button>
+            <div class="result" id="taxResult">Masukkan nilai dasar dan tarif untuk melihat hasil simulasi.</div>
+          </div>
+          <div class="tool-card">
+            <div class="service-icon">⌕</div><h3>Diagnosa Awal Kebutuhan</h3><p>Jawab pertanyaan singkat untuk memperoleh arahan awal layanan yang dapat didiskusikan.</p>
+            <label for="businessType">Jenis usaha</label><select id="businessType"><option>Usaha perorangan / UMKM</option><option>Perseroan Terbatas (PT)</option><option>CV / Firma</option><option>Organisasi / Yayasan</option><option>Lainnya</option></select>
+            <label for="mainNeed">Kebutuhan utama</label><select id="mainNeed"><option value="Pembukuan dan laporan keuangan">Pembukuan dan laporan keuangan</option><option value="Administrasi perpajakan">Administrasi perpajakan</option><option value="Konsultasi akuntansi">Konsultasi akuntansi</option><option value="Evaluasi pengelolaan keuangan">Evaluasi pengelolaan keuangan</option></select>
+            <label for="recordStatus">Kondisi pencatatan saat ini</label><select id="recordStatus"><option>Belum memiliki pencatatan rutin</option><option>Sudah mencatat secara sederhana</option><option>Sudah menggunakan aplikasi</option><option>Sudah memiliki laporan keuangan</option></select>
+            <button class="btn btn-navy" id="diagnose" type="button" style="margin-top:14px">Lihat Arahan Awal</button>
+            <div class="result" id="diagnosisResult">Hasil arahan awal akan tampil di sini.</div>
+          </div>
+          <div class="tool-card">
+            <div class="service-icon">▣</div><h3>Butuh Bantuan Langsung?</h3><p>Ceritakan kebutuhan Anda kepada tim NFaF agar dapat diarahkan ke layanan yang sesuai.</p>
+            <div class="result"><strong>Konsultasi lebih lanjut</strong><br>Jadwalkan percakapan dengan mengisi formulir konsultasi. Tim NFaF dapat mengonfirmasi ketersediaan jadwal melalui WhatsApp.</div>
+            <a class="btn btn-gold" href="#booking" style="margin-top:15px">Booking Konsultasi ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft" id="booking">
+      <div class="container booking-wrap">
+        <div class="booking-info">
+          <div class="eyebrow">Let's Talk</div><h3>Mari Diskusikan Kebutuhan Bisnis Anda.</h3>
+          <p>Isi formulir singkat. Detail permintaan akan disiapkan menjadi pesan WhatsApp agar dapat dikonfirmasi oleh tim NFaF.</p>
+          <div class="contact-line">☎ &nbsp; +62 813 4260 7637</div>
+          <div class="contact-line">✉ &nbsp; nadhirahfranciaccfirm@gmail.com</div>
+          <div class="contact-line">⌖ &nbsp; Moncongloe, Kabupaten Maros, Sulawesi Selatan</div>
+        </div>
+        <form class="form" id="bookingForm">
+          <div class="kicker">Formulir Konsultasi</div><h2 style="font-size:27px;margin-top:6px">Jadwalkan Konsultasi</h2>
+          <div class="field-row">
+            <div><label for="clientName">Nama lengkap *</label><input id="clientName" required placeholder="Nama Anda"></div>
+            <div><label for="clientPhone">Nomor WhatsApp *</label><input id="clientPhone" required type="tel" placeholder="08xxxxxxxxxx"></div>
+          </div>
+          <label for="clientEmail">Email</label><input id="clientEmail" type="email" placeholder="nama@email.com">
+          <label for="bookingService">Layanan yang dibutuhkan *</label>
+          <select id="bookingService" required><option value="">Pilih layanan</option><option>Pembukuan</option><option>Penyusunan Laporan Keuangan</option><option>Konsultasi Perpajakan</option><option>Konsultasi Akuntansi</option><option>Review & Evaluasi</option><option>Konsultasi Bisnis</option><option>Lainnya</option></select>
+          <div class="field-row">
+            <div><label for="bookingDate">Tanggal yang diinginkan</label><input id="bookingDate" type="date"></div>
+            <div><label for="bookingTime">Waktu yang diinginkan</label><select id="bookingTime"><option>Fleksibel</option><option>Pagi</option><option>Siang</option><option>Sore</option></select></div>
+          </div>
+          <label for="clientMessage">Ceritakan kebutuhan Anda</label><textarea id="clientMessage" placeholder="Tuliskan gambaran singkat kebutuhan konsultasi..."></textarea>
+          <button class="btn btn-gold" type="submit">Kirim Permintaan via WhatsApp ↗</button>
+          <small style="display:block;color:var(--muted);margin-top:10px;font-size:11px">Pengiriman akan membuka WhatsApp. Jadwal belum dianggap terkonfirmasi sampai ada balasan dari pihak NFaF.</small>
+        </form>
+      </div>
+    </section>
+
+    <section id="artikel">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Knowledge Center</div><h2>Wawasan Akuntansi & Bisnis</h2><p>Ruang edukasi untuk membantu Anda memahami dasar pengelolaan keuangan usaha.</p></div>
+        <div class="articles">
+          <article class="article-card"><div class="article-art">▤</div><div class="article-body"><div class="article-tag">Pembukuan</div><h3>Mengapa Pembukuan Penting bagi Usaha?</h3><p>Pembukuan membantu pemilik usaha memahami arus transaksi dan kondisi keuangan secara lebih teratur.</p></div></article>
+          <article class="article-card"><div class="article-art">％</div><div class="article-body"><div class="article-tag">Perpajakan</div><h3>Persiapan Administrasi Pajak</h3><p>Dokumen yang tertata dapat membantu proses administrasi dan konsultasi perpajakan.</p></div></article>
+          <article class="article-card"><div class="article-art">▥</div><div class="article-body"><div class="article-tag">Laporan Keuangan</div><h3>Mengenal Fungsi Laporan Keuangan</h3><p>Laporan keuangan menyajikan informasi yang dapat menjadi salah satu dasar pengambilan keputusan.</p></div></article>
+        </div>
+        <p style="text-align:center;color:var(--muted);font-size:11px;margin-top:20px">Artikel di atas merupakan konten pengantar. Tambahkan artikel resmi dan tinjauan tim NFaF sebelum publikasi.</p>
+      </div>
+    </section>
+
+    <section class="soft" id="kontak">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Hubungi Kami</div><h2>Kami Siap Mendengar Kebutuhan Anda</h2><p>Silakan hubungi NFaF melalui informasi berikut untuk pertanyaan dan konsultasi.</p></div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Nadhirah & Franci Accounting Firm</h3>
+            <p><strong>Alamat Kantor</strong><br>Royal Sentraland BTP, Cluster Nottingham Blok F11 No. 1, Jl. Poros Pammanjengan, Kel. Moncongloe, Kec. Moncongloe, Kab. Maros, Sulawesi Selatan 90564, Indonesia.</p>
+            <p><strong>Telepon / WhatsApp</strong><br><a href="tel:+6281342607637">+62 813 4260 7637</a></p>
+            <p><strong>Email</strong><br><a href="mailto:nadhirahfranciaccfirm@gmail.com">nadhirahfranciaccfirm@gmail.com</a></p>
+            <p><strong>Izin Usaha</strong><br>KJA No. 829/MK/SK.5/2026</p>
+            <a class="btn btn-navy" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Royal+Sentraland+BTP+Cluster+Nottingham+Blok+F11+No+1+Moncongloe+Maros">Petunjuk Lokasi ↗</a>
+          </div>
+          <div class="map-box"><div><div style="font-size:35px">⌖</div><strong>Royal Sentraland BTP</strong><p style="font-size:12px;color:#66758a">Cluster Nottingham Blok F11 No. 1<br>Moncongloe, Kabupaten Maros</p><a class="learn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Royal+Sentraland+BTP+Moncongloe+Maros">Buka Google Maps →</a></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div><h3>NFaF.</h3><p><strong style="color:white">Nadhirah & Franci Accounting Firm</strong></p><p>Beyond Accounting, Towards Better Business.</p><p>Kantor Jasa Akuntan dengan izin usaha No. 829/MK/SK.5/2026.</p></div>
+        <div><h4>Navigasi</h4><p><a href="#tentang">Tentang Kami</a></p><p><a href="#layanan">Layanan</a></p><p><a href="#tools">Tools Interaktif</a></p><p><a href="#booking">Booking Konsultasi</a></p></div>
+        <div><h4>Hubungi Kami</h4><p>+62 813 4260 7637</p><p>nadhirahfranciaccfirm@gmail.com</p><p>Moncongloe, Kabupaten Maros, Sulawesi Selatan</p></div>
+      </div>
+      <div class="copyright">© <span id="year"></span> Nadhirah & Franci Accounting Firm. All rights reserved. · Informasi pada website ini bersifat umum dan perlu dikonfirmasi sesuai kebutuhan masing-masing klien.</div>
+    </div>
+  </footer>
+
+  <button class="chat-toggle" id="chatToggle" aria-label="Buka chatbot">✦</button>
+  <div class="chat-panel" id="chatPanel">
+    <div class="chat-head">NFaF Smart Assistant <span style="float:right;opacity:.7;font-size:11px">FAQ</span></div>
+    <div class="chat-body" id="chatBody">
+      <div class="bubble">Halo! Selamat datang di NFaF. Saya asisten informasi sederhana. Silakan pilih topik atau tulis pertanyaan Anda.</div>
+      <div class="quick-questions">
+        <button data-q="layanan">Informasi layanan</button><button data-q="booking">Cara konsultasi</button><button data-q="alamat">Alamat kantor</button><button data-q="dokumen">Dokumen awal</button>
+      </div>
+    </div>
+    <form class="chat-input" id="chatForm"><input id="chatText" placeholder="Tulis pertanyaan..." autocomplete="off"><button type="submit">➤</button></form>
+  </div>
+  <a class="wa-float" href="https://wa.me/6281342607637" target="_blank" rel="noopener" aria-label="WhatsApp NFaF">◉</a>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const WA_NUMBER = "6281342607637";
+    const $ = (id) => document.getElementById(id);
+    const money = (n) => new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n);
+    function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2600)}
+    function openWA(message){window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener")}
+    $("year").textContent=new Date().getFullYear();
+    $("menuBtn").addEventListener("click",()=>$("navlinks").classList.toggle("open"));
+    document.querySelectorAll("#navlinks a").forEach(a=>a.addEventListener("click",()=>$("navlinks").classList.remove("open")));
+
+    const docs = ["Identitas pemilik / penanggung jawab","NPWP (jika relevan)","NIB atau dokumen usaha (jika ada)","Akta pendirian/perubahan (jika ada)","Rekening koran atau mutasi transaksi","Data penjualan dan pembelian","Bukti transaksi dan biaya","Laporan keuangan sebelumnya (jika ada)"];
+    const checklist=$("docChecklist");
+    docs.forEach((d,i)=>{const label=document.createElement("label");label.className="check-option";label.innerHTML=`<input type="checkbox" value="${i}"><span>${d}</span>`;checklist.appendChild(label)});
+    function updateChecklist(){
+      const selected=[...checklist.querySelectorAll("input:checked")].map(x=>docs[Number(x.value)]);
+      const pct=Math.round(selected.length/docs.length*100);
+      $("progressBar").style.width=pct+"%";
+      $("checkResult").innerHTML=`<strong>${selected.length} dari ${docs.length} dokumen ditandai (${pct}%).</strong><br>Daftar ini merupakan checklist awal, bukan daftar persyaratan final.`;
+    }
+    checklist.addEventListener("change",updateChecklist);
+    $("sendChecklist").addEventListener("click",()=>{
+      const selected=[...checklist.querySelectorAll("input:checked")].map(x=>docs[Number(x.value)]);
+      const service=$("serviceSelect").value;
+      openWA("Halo NFaF, saya ingin bertanya mengenai "+service+".\\n\\nDokumen yang sudah tersedia:\\n"+(selected.length?selected.map(x=>"• "+x).join("\\n"):"Belum ada dokumen yang ditandai.")+"\\n\\nMohon arahan dokumen dan langkah selanjutnya. Terima kasih.");
+    });
+
+    $("calcTax").addEventListener("click",()=>{
+      const base=Number($("taxBase").value), rate=Number($("taxRate").value);
+      if(!Number.isFinite(base)||base<0||!Number.isFinite(rate)||rate<0||rate>100){$("taxResult").textContent="Masukkan nilai dasar dan tarif antara 0 sampai 100%.";return}
+      const tax=base*rate/100;
+      $("taxResult").innerHTML=`Estimasi hasil simulasi<br><strong>Nilai dasar: ${money(base)}</strong><br>Tarif input: ${rate}%<br><strong>Hasil simulasi: ${money(tax)}</strong><br>Total setelah ditambahkan: ${money(base+tax)}<br><small>Simulasi matematis berdasarkan tarif yang Anda masukkan, bukan penetapan kewajiban pajak.</small>`;
+    });
+
+    $("diagnose").addEventListener("click",()=>{
+      const type=$("businessType").value, need=$("mainNeed").value, status=$("recordStatus").value;
+      $("diagnosisResult").innerHTML=`<strong>Arahan awal untuk ${type}</strong><br>Kebutuhan yang dipilih: <strong>${need}</strong>.<br>Kondisi saat ini: ${status}.<br><br>Anda dapat mendiskusikan ruang lingkup layanan dan dokumen yang relevan dengan tim NFaF.`;
+    });
+
+    $("bookingForm").addEventListener("submit",(e)=>{
+      e.preventDefault();
+      const name=$("clientName").value.trim(), phone=$("clientPhone").value.trim(), email=$("clientEmail").value.trim();
+      const service=$("bookingService").value;
+      if(!name||!phone||!service){toast("Mohon lengkapi nama, nomor WhatsApp, dan layanan.");return}
+      const msg="Halo NFaF, saya ingin mengajukan konsultasi.\\n\\nNama: "+name+"\\nNomor WhatsApp: "+phone+"\\nEmail: "+(email||"-")+"\\nLayanan: "+service+"\\nTanggal yang diinginkan: "+($("bookingDate").value||"Fleksibel")+"\\nWaktu: "+$("bookingTime").value+"\\nKebutuhan: "+($("clientMessage").value.trim()||"-")+"\\n\\nMohon konfirmasi ketersediaan jadwal. Terima kasih.";
+      openWA(msg);
+    });
+
+    const chatAnswers={
+      layanan:"NFaF menyediakan informasi layanan pembukuan, penyusunan laporan keuangan, konsultasi perpajakan, konsultasi akuntansi, review dan evaluasi, serta konsultasi bisnis. Silakan hubungi tim untuk memastikan ruang lingkup layanan.",
+      booking:"Untuk mengajukan konsultasi, isi formulir pada bagian Booking Konsultasi. Pesan akan dibuka melalui WhatsApp dan jadwal menunggu konfirmasi tim NFaF.",
+      alamat:"Kantor NFaF beralamat di Royal Sentraland BTP, Cluster Nottingham Blok F11 No. 1, Jl. Poros Pammanjengan, Moncongloe, Kabupaten Maros, Sulawesi Selatan 90564.",
+      dokumen:"Dokumen awal dapat mencakup identitas penanggung jawab, dokumen usaha, data transaksi, rekening koran, serta laporan sebelumnya jika tersedia. Kebutuhan pastinya bergantung pada layanan yang dipilih.",
+      pajak:"Untuk pertanyaan pajak yang spesifik, silakan ajukan konsultasi. Kalkulator di website hanya simulasi berdasarkan tarif yang Anda input sendiri.",
+      kontak:"Anda dapat menghubungi NFaF melalui WhatsApp +62 813 4260 7637 atau email nadhirahfranciaccfirm@gmail.com."
+    };
+    function addBubble(text,who="bot"){const div=document.createElement("div");div.className="bubble";div.style.marginLeft=who==="user"?"auto":"0";div.style.background=who==="user"?"#fff4d5":"#f1f5f9";div.textContent=text;$("chatBody").appendChild(div);$("chatBody").scrollTop=$("chatBody").scrollHeight}
+    function answerQuestion(q){
+      const s=q.toLowerCase();let answer;
+      if(s.includes("layanan")||s.includes("jasa"))answer=chatAnswers.layanan;
+      else if(s.includes("booking")||s.includes("konsultasi")||s.includes("jadwal"))answer=chatAnswers.booking;
+      else if(s.includes("alamat")||s.includes("lokasi")||s.includes("maps"))answer=chatAnswers.alamat;
+      else if(s.includes("dokumen")||s.includes("berkas")||s.includes("syarat"))answer=chatAnswers.dokumen;
+      else if(s.includes("pajak")||s.includes("pph")||s.includes("ppn"))answer=chatAnswers.pajak;
+      else if(s.includes("kontak")||s.includes("whatsapp")||s.includes("email")||s.includes("telepon"))answer=chatAnswers.kontak;
+      else answer="Terima kasih atas pertanyaannya. Untuk memastikan informasi yang tepat, silakan hubungi tim NFaF melalui WhatsApp +62 813 4260 7637. Asisten ini hanya menjawab pertanyaan umum.";
+      addBubble(answer);
+    }
+    $("chatToggle").addEventListener("click",()=>$("chatPanel").classList.toggle("open"));
+    $("chatForm").addEventListener("submit",e=>{e.preventDefault();const q=$("chatText").value.trim();if(!q)return;addBubble(q,"user");$("chatText").value="";answerQuestion(q)});
+    document.querySelectorAll(".quick-questions button").forEach(b=>b.addEventListener("click",()=>{const q=b.dataset.q;addBubble(b.textContent,"user");answerQuestion(q)}));
+  </script>
+</body>
+</html>
