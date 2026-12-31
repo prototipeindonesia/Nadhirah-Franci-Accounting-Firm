@@ -81,21 +81,12 @@
     .service-card p,.tool-card p,.article-card p{font-size:13px;color:var(--muted);margin:0 0 14px}
     .learn{font-size:12px;font-weight:850;color:#9a7415}
     .soft{background:var(--soft)}
-    .tools-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-    .tool-card{padding:27px}
-    .tool-card .service-icon{margin-bottom:14px}
-    .tool-card label,.form label{display:block;font-size:12px;font-weight:800;color:#33465c;margin:13px 0 6px}
     input,select,textarea{width:100%;border:1px solid #d9e1eb;border-radius:12px;padding:12px 13px;background:#fff;color:var(--ink);outline:none}
     input:focus,select:focus,textarea:focus{border-color:#c49b2c;box-shadow:0 0 0 3px rgba(234,191,69,.15)}
     textarea{min-height:95px;resize:vertical}
     .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
     .result{margin-top:14px;padding:14px;border-radius:13px;background:#f5f8fc;border:1px solid var(--line);font-size:13px}
     .result strong{color:var(--navy)}
-    .checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
-    .check-option{display:flex;gap:9px;align-items:flex-start;padding:11px;border:1px solid var(--line);border-radius:12px;font-size:12px;background:white}
-    .check-option input{width:auto;margin-top:3px;accent-color:#b88b17}
-    .progress{height:9px;background:#e6ebf2;border-radius:20px;overflow:hidden;margin:10px 0}
-    .progress span{display:block;height:100%;background:var(--gold);width:0;transition:.2s}
     .booking-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;align-items:start}
     .booking-info{background:var(--navy);color:white;border-radius:24px;padding:30px}
     .booking-info h3{font-size:25px;margin:0 0 12px}
@@ -142,9 +133,8 @@
       .navlinks.open{display:flex}.navlinks a{padding:11px 0;border-bottom:1px solid #f0f2f5;font-size:13px}
       .hero{padding:65px 0 55px}.hero-grid,.about-grid,.booking-wrap,.contact-grid{grid-template-columns:1fr}
       .hero-card{max-width:440px}.trust-grid{grid-template-columns:1fr;gap:13px}.trust-item{justify-content:flex-start}
-      section{padding:62px 0}.service-grid,.tools-grid,.articles{grid-template-columns:1fr}
-      .about-visual{min-height:260px}.footer-grid{grid-template-columns:1fr;gap:20px}
-      .checklist{grid-template-columns:1fr}.field-row{grid-template-columns:1fr}
+      section{padding:62px 0}.service-grid,.articles{grid-template-columns:1fr}
+      .about-visual{min-height:260px}.footer-grid{grid-template-columns:1fr;gap:20px}.field-row{grid-template-columns:1fr}
       h1{letter-spacing:-1.5px}.section-head{margin-bottom:30px}
     }
   </style>
@@ -165,8 +155,7 @@
       </a>
       <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
       <nav class="navlinks" id="navlinks">
-        <a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#identitas">Profil</a><a href="#layanan">Layanan</a>
-        <a href="#tools">Tools</a><a href="#artikel">Edukasi</a><a href="#kontak">Kontak</a>
+        <a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#identitas">Profil</a><a href="#layanan">Layanan</a><a href="#artikel">Edukasi</a><a href="#kontak">Kontak</a>
       </nav>
       <a class="nav-cta" href="#booking">Konsultasi Sekarang ↗</a>
     </div>
@@ -189,7 +178,7 @@
           <div class="seal">NFaF</div>
           <h3>Beyond Accounting, Towards Better Business.</h3>
           <p>Partner terpercaya untuk mendukung pengelolaan informasi keuangan dan kebutuhan bisnis Anda.</p>
-          <div class="license"><strong>LEGALITAS USAHA</strong>Izin Usaha KJA No. 829/MK/SK.5/2026<br><span style="display:block;margin-top:7px;color:#dce6f2">Nomor Registrasi AHU: - &nbsp;|&nbsp; Nomor AB: -</span></div>
+          <div class="license"><strong>LEGALITAS USAHA</strong>Izin Usaha KJA No. 829/MK/SK.5/2026<br><span style="display:block;margin-top:7px;color:#dce6f2">Nomor registrasi AHU dan AB ditampilkan setelah data resmi diterima dan diverifikasi.</span></div>
         </aside>
       </div>
     </section>
@@ -211,7 +200,7 @@
         <div class="about-copy">
           <div class="kicker">Tentang Kami</div>
           <h2>Mitra Akuntansi untuk Keputusan Bisnis yang Lebih Baik.</h2>
-          <p>Nadhirah & Franci Accounting Firm (NFaF) merupakan Kantor Jasa Akuntan yang menyediakan layanan akuntansi, pelaporan, konsultasi, dan pendampingan bagi organisasi maupun pelaku usaha. Setiap penugasan dilaksanakan berdasarkan kebutuhan klien, kompetensi profesional, perikatan, dan ketentuan yang berlaku. Rumusan maksud, tujuan, visi, misi, serta ruang lingkup legal perusahaan akan diselaraskan dengan akta pendirian dan perubahan terakhir.</p>
+          <p>Nadhirah & Franci Accounting Firm (NFaF) merupakan Kantor Jasa Akuntan yang menyediakan layanan akuntansi, pelaporan, konsultasi, dan pendampingan bagi organisasi maupun pelaku usaha. Setiap penugasan dilaksanakan berdasarkan kebutuhan klien, kompetensi profesional, perikatan, dan ketentuan yang berlaku. Visi dan misi NFaF menjadi arah dalam memberikan layanan profesional. Ruang lingkup kegiatan usaha tetap mengacu pada akta pendirian dan perubahan terakhir serta ketentuan profesi yang berlaku.</p>
           <div class="checkline"><b>✓</b><span>Pendekatan layanan berdasarkan kebutuhan klien.</span></div>
           <div class="checkline"><b>✓</b><span>Informasi layanan dan proses konsultasi yang mudah diakses.</span></div>
           <div class="checkline"><b>✓</b><span>Komitmen pada kerahasiaan dan profesionalisme.</span></div>
@@ -226,14 +215,13 @@
         <div class="service-grid">
           <article class="service-card"><div class="service-icon">N</div><h3>Identitas NFaF</h3><p>Nadhirah & Franci Accounting Firm merupakan Kantor Jasa Akuntan yang memberikan layanan profesional di bidang akuntansi, pelaporan, konsultasi, dan pendampingan sesuai kompetensi serta ketentuan yang berlaku.</p></article>
           <article class="service-card"><div class="service-icon">⚖</div><h3>Filosofi Identitas</h3><p>Monogram NFaF merepresentasikan kolaborasi Nadhirah dan Franci. Warna navy mencerminkan profesionalisme, integritas, dan kepercayaan; aksen emas merepresentasikan kualitas, nilai, dan komitmen terhadap hasil kerja.</p></article>
-          <article class="service-card"><div class="service-icon">◎</div><h3>Visi</h3><p>Menjadi kantor jasa akuntansi dan konsultasi manajemen bisnis terkemuka di Indonesia yang dipercaya oleh berbagai kalangan bisnis untuk memberikan solusi keuangan inovatif, akurat, dan berkelanjutan.</p></article>
-          <article class="service-card"><div class="service-icon">✦</div><h3>Misi</h3><ol style="padding-left:20px;margin:0"><li>Menyediakan Layanan Berkualitas Tinggi.</li><li>Memberikan Solusi Terbaik bagi Klien.</li><li>Transfer Knowledge dan Pemberdayaan Klien.</li><li>Mengembangkan Profesionalisme Berkelanjutan.</li><li>Menjaga Integritas dan Akuntabilitas.</li></ol></article>
+          <article class="service-card"><div class="service-icon">◎</div><h3>Visi</h3><p>Menjadi kantor jasa akuntansi dan konsultasi manajemen bisnis terkemuka di Indonesia yang dipercaya oleh berbagai kalangan bisnis untuk memberikan solusi keuangan inovatif, akurat, dan berkelanjutan.</p></article><article class="service-card"><div class="service-icon">✦</div><h3>Misi</h3><ol style="padding-left:20px;margin:0"><li>Menyediakan Layanan Berkualitas tinggi.</li><li>Memberikan Solusi Terbaik bagi Klien.</li><li>Transfer Knowledge dan Pemberdayaan Klien.</li><li>Mengembangkan Profesionalisme Berkelanjutan.</li><li>Menjaga Integritas dan Akuntabilitas.</li></ol></article>
         </div>
         <div class="contact-card" style="margin-top:20px"><h3>Informasi Legalitas dan Registrasi</h3>
           <div class="field-row">
             <p><strong>Izin Usaha KJA</strong><br>No. 829/MK/SK.5/2026</p>
-            <p><strong>Nomor Registrasi AHU</strong><br><span style="color:var(--muted)">-</span></p>
-            <p><strong>Nomor AB</strong><br><span style="color:var(--muted)">-</span></p>
+            <p><strong>Nomor Registrasi AHU</strong><br><span style="color:var(--muted)">Menunggu nomor resmi dari manajemen</span></p>
+            <p><strong>Nomor AB</strong><br><span style="color:var(--muted)">Menunggu nomor resmi dari manajemen</span></p>
             <p><strong>Akta Pendirian/Perubahan</strong><br><span style="color:var(--muted)">Ruang lingkup final mengikuti akta terakhir</span></p>
           </div>
       </div>
@@ -259,44 +247,7 @@
       </div>
     </section>
 
-    <section id="tools">
-      <div class="container">
-        <div class="section-head"><div class="kicker">NFaF Digital Tools</div><h2>Mulai dari Sini, Kenali Kebutuhan Anda</h2><p>Gunakan alat bantu awal berikut. Hasilnya bersifat informatif dan bukan pengganti konsultasi profesional.</p></div>
-        <div class="tools-grid">
-          <div class="tool-card">
-            <div class="service-icon">☑</div><h3>Checklist Dokumen</h3><p>Pilih layanan dan tandai dokumen yang sudah Anda siapkan.</p>
-            <label for="serviceSelect">Jenis kebutuhan layanan</label>
-            <select id="serviceSelect"><option>Pembukuan dan Penataan Administrasi Keuangan</option><option>Penyusunan Laporan Keuangan</option><option>Konsultasi Akuntansi dan Implementasi SAK</option><option>Perpajakan dan Administrasi Bisnis</option><option>Review dan Evaluasi Informasi Keuangan</option><option>Laporan Tahunan dan Corporate Reporting</option><option>Sustainability Report (SR) dan ESG</option><option>SDGs dan Corporate Social Responsibility (CSR)</option><option>Carbon Analysis</option><option>Social Return on Investment (SROI)</option><option>Pendampingan dan Pengembangan Kapasitas</option><option>Pelatihan, Webinar, dan Workshop</option></select>
-            <div class="checklist" id="docChecklist"></div>
-            <div class="progress"><span id="progressBar"></span></div>
-            <div class="result" id="checkResult">0 dokumen ditandai.</div>
-            <button class="btn btn-navy" id="sendChecklist" type="button">Kirim Checklist via WhatsApp</button>
-          </div>
-          <div class="tool-card">
-            <div class="service-icon">％</div><h3>Kalkulator Simulasi Pajak</h3><p>Simulasi aritmetika berdasarkan nilai dasar dan tarif yang Anda masukkan sendiri. Bukan penentuan tarif pajak resmi.</p>
-            <label for="taxBase">Nilai dasar (Rp)</label><input id="taxBase" type="number" min="0" placeholder="Contoh: 10000000">
-            <label for="taxRate">Tarif simulasi (%)</label><input id="taxRate" type="number" min="0" max="100" step="0.01" value="11">
-            <button class="btn btn-navy" id="calcTax" type="button" style="margin-top:14px">Hitung Simulasi</button>
-            <div class="result" id="taxResult">Masukkan nilai dasar dan tarif untuk melihat hasil simulasi.</div>
-          </div>
-          <div class="tool-card">
-            <div class="service-icon">⌕</div><h3>Diagnosa Awal Kebutuhan</h3><p>Jawab pertanyaan singkat untuk memperoleh arahan awal layanan yang dapat didiskusikan.</p>
-            <label for="businessType">Jenis usaha</label><select id="businessType"><option>Usaha perorangan / UMKM</option><option>Perseroan Terbatas (PT)</option><option>CV / Firma</option><option>Organisasi / Yayasan</option><option>Lainnya</option></select>
-            <label for="mainNeed">Kebutuhan utama</label><select id="mainNeed"><option value="Pembukuan dan laporan keuangan">Pembukuan dan laporan keuangan</option><option value="Administrasi perpajakan">Administrasi perpajakan</option><option value="Konsultasi akuntansi">Konsultasi akuntansi</option><option value="Evaluasi pengelolaan keuangan">Evaluasi pengelolaan keuangan</option></select>
-            <label for="recordStatus">Kondisi pencatatan saat ini</label><select id="recordStatus"><option>Belum memiliki pencatatan rutin</option><option>Sudah mencatat secara sederhana</option><option>Sudah menggunakan aplikasi</option><option>Sudah memiliki laporan keuangan</option></select>
-            <button class="btn btn-navy" id="diagnose" type="button" style="margin-top:14px">Lihat Arahan Awal</button>
-            <div class="result" id="diagnosisResult">Hasil arahan awal akan tampil di sini.</div>
-          </div>
-          <div class="tool-card">
-            <div class="service-icon">▣</div><h3>Butuh Bantuan Langsung?</h3><p>Ceritakan kebutuhan Anda kepada tim NFaF agar dapat diarahkan ke layanan yang sesuai.</p>
-            <div class="result"><strong>Konsultasi lebih lanjut</strong><br>Jadwalkan percakapan dengan mengisi formulir konsultasi. Tim NFaF dapat mengonfirmasi ketersediaan jadwal melalui WhatsApp.</div>
-            <a class="btn btn-gold" href="#booking" style="margin-top:15px">Booking Konsultasi ↗</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="soft" id="booking">
+<section class="soft" id="booking">
       <div class="container booking-wrap">
         <div class="booking-info">
           <div class="eyebrow">Let's Talk</div><h3>Mari Diskusikan Kebutuhan Bisnis Anda.</h3>
@@ -346,7 +297,7 @@
             <p><strong>Alamat Kantor</strong><br>Royal Sentraland BTP, Cluster Nottingham Blok F11 No. 1, Jl. Poros Pammanjengan, Kel. Moncongloe, Kec. Moncongloe, Kab. Maros, Sulawesi Selatan 90564, Indonesia.</p>
             <p><strong>Telepon / WhatsApp</strong><br><a href="tel:+6281342607637">+62 813 4260 7637</a></p>
             <p><strong>Email</strong><br><a href="mailto:nadhirahfranciaccfirm@gmail.com">nadhirahfranciaccfirm@gmail.com</a></p>
-            <p><strong>Izin Usaha KJA</strong><br>No. 829/MK/SK.5/2026</p><p><strong>Nomor Registrasi AHU</strong><br>-</p><p><strong>Nomor AB</strong><br>-</p>
+            <p><strong>Izin Usaha KJA</strong><br>No. 829/MK/SK.5/2026</p><p><strong>Registrasi AHU dan AB</strong><br>Nomor akan dicantumkan setelah verifikasi dokumen resmi.</p>
             <a class="btn btn-navy" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Royal+Sentraland+BTP+Cluster+Nottingham+Blok+F11+No+1+Moncongloe+Maros">Petunjuk Lokasi ↗</a>
           </div>
           <div class="map-box"><div><div style="font-size:35px">⌖</div><strong>Royal Sentraland BTP</strong><p style="font-size:12px;color:#66758a">Cluster Nottingham Blok F11 No. 1<br>Moncongloe, Kabupaten Maros</p><a class="learn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Royal+Sentraland+BTP+Moncongloe+Maros">Buka Google Maps →</a></div></div>
@@ -359,7 +310,7 @@
     <div class="container">
       <div class="footer-grid">
         <div><h3>NFaF.</h3><p><strong style="color:white">Nadhirah & Franci Accounting Firm</strong></p><p>Beyond Accounting, Towards Better Business.</p><p>Kantor Jasa Akuntan · Izin Usaha No. 829/MK/SK.5/2026.</p></div>
-        <div><h4>Navigasi</h4><p><a href="#tentang">Tentang Kami</a></p><p><a href="#layanan">Layanan</a></p><p><a href="#tools">Tools Interaktif</a></p><p><a href="#booking">Booking Konsultasi</a></p></div>
+        <div><h4>Navigasi</h4><p><a href="#tentang">Tentang Kami</a></p><p><a href="#layanan">Layanan</a></p><p><a href="#booking">Booking Konsultasi</a></p></div>
         <div><h4>Hubungi Kami</h4><p>+62 813 4260 7637</p><p>nadhirahfranciaccfirm@gmail.com</p><p>Moncongloe, Kabupaten Maros, Sulawesi Selatan</p></div>
       </div>
       <div class="copyright">© <span id="year"></span> Nadhirah & Franci Accounting Firm. All rights reserved. · Informasi pada website ini bersifat umum dan perlu dikonfirmasi sesuai kebutuhan masing-masing klien.</div>
@@ -390,34 +341,6 @@
     $("menuBtn").addEventListener("click",()=>$("navlinks").classList.toggle("open"));
     document.querySelectorAll("#navlinks a").forEach(a=>a.addEventListener("click",()=>$("navlinks").classList.remove("open")));
 
-    const docs = ["Identitas pemilik / penanggung jawab","NPWP (jika relevan)","NIB atau dokumen usaha (jika ada)","Akta pendirian/perubahan (jika ada)","Rekening koran atau mutasi transaksi","Data penjualan dan pembelian","Bukti transaksi dan biaya","Laporan keuangan sebelumnya (jika ada)"];
-    const checklist=$("docChecklist");
-    docs.forEach((d,i)=>{const label=document.createElement("label");label.className="check-option";label.innerHTML=`<input type="checkbox" value="${i}"><span>${d}</span>`;checklist.appendChild(label)});
-    function updateChecklist(){
-      const selected=[...checklist.querySelectorAll("input:checked")].map(x=>docs[Number(x.value)]);
-      const pct=Math.round(selected.length/docs.length*100);
-      $("progressBar").style.width=pct+"%";
-      $("checkResult").innerHTML=`<strong>${selected.length} dari ${docs.length} dokumen ditandai (${pct}%).</strong><br>Daftar ini merupakan checklist awal, bukan daftar persyaratan final.`;
-    }
-    checklist.addEventListener("change",updateChecklist);
-    $("sendChecklist").addEventListener("click",()=>{
-      const selected=[...checklist.querySelectorAll("input:checked")].map(x=>docs[Number(x.value)]);
-      const service=$("serviceSelect").value;
-      openWA("Halo NFaF, saya ingin bertanya mengenai "+service+".\\n\\nDokumen yang sudah tersedia:\\n"+(selected.length?selected.map(x=>"• "+x).join("\\n"):"Belum ada dokumen yang ditandai.")+"\\n\\nMohon arahan dokumen dan langkah selanjutnya. Terima kasih.");
-    });
-
-    $("calcTax").addEventListener("click",()=>{
-      const base=Number($("taxBase").value), rate=Number($("taxRate").value);
-      if(!Number.isFinite(base)||base<0||!Number.isFinite(rate)||rate<0||rate>100){$("taxResult").textContent="Masukkan nilai dasar dan tarif antara 0 sampai 100%.";return}
-      const tax=base*rate/100;
-      $("taxResult").innerHTML=`Estimasi hasil simulasi<br><strong>Nilai dasar: ${money(base)}</strong><br>Tarif input: ${rate}%<br><strong>Hasil simulasi: ${money(tax)}</strong><br>Total setelah ditambahkan: ${money(base+tax)}<br><small>Simulasi matematis berdasarkan tarif yang Anda masukkan, bukan penetapan kewajiban pajak.</small>`;
-    });
-
-    $("diagnose").addEventListener("click",()=>{
-      const type=$("businessType").value, need=$("mainNeed").value, status=$("recordStatus").value;
-      $("diagnosisResult").innerHTML=`<strong>Arahan awal untuk ${type}</strong><br>Kebutuhan yang dipilih: <strong>${need}</strong>.<br>Kondisi saat ini: ${status}.<br><br>Anda dapat mendiskusikan ruang lingkup layanan dan dokumen yang relevan dengan tim NFaF.`;
-    });
-
     $("bookingForm").addEventListener("submit",(e)=>{
       e.preventDefault();
       const name=$("clientName").value.trim(), phone=$("clientPhone").value.trim(), email=$("clientEmail").value.trim();
@@ -432,7 +355,7 @@
       booking:"Untuk mengajukan konsultasi, isi formulir pada bagian Booking Konsultasi. Pesan akan dibuka melalui WhatsApp dan jadwal menunggu konfirmasi tim NFaF.",
       alamat:"Kantor NFaF beralamat di Royal Sentraland BTP, Cluster Nottingham Blok F11 No. 1, Jl. Poros Pammanjengan, Moncongloe, Kabupaten Maros, Sulawesi Selatan 90564.",
       dokumen:"Dokumen awal dapat mencakup identitas penanggung jawab, dokumen usaha, data transaksi, rekening koran, serta laporan sebelumnya jika tersedia. Kebutuhan pastinya bergantung pada layanan yang dipilih.",
-      pajak:"Untuk pertanyaan pajak yang spesifik, silakan ajukan konsultasi. Kalkulator di website hanya simulasi berdasarkan tarif yang Anda input sendiri.",
+      pajak:"Untuk pertanyaan perpajakan yang spesifik, silakan ajukan konsultasi dengan tim NFaF melalui formulir konsultasi atau WhatsApp.",
       kontak:"Anda dapat menghubungi NFaF melalui WhatsApp +62 813 4260 7637 atau email nadhirahfranciaccfirm@gmail.com."
     };
     function addBubble(text,who="bot"){const div=document.createElement("div");div.className="bubble";div.style.marginLeft=who==="user"?"auto":"0";div.style.background=who==="user"?"#fff4d5":"#f1f5f9";div.textContent=text;$("chatBody").appendChild(div);$("chatBody").scrollTop=$("chatBody").scrollHeight}
@@ -444,7 +367,7 @@
       else if(s.includes("dokumen")||s.includes("berkas")||s.includes("syarat"))answer=chatAnswers.dokumen;
       else if(s.includes("pajak")||s.includes("pph")||s.includes("ppn"))answer=chatAnswers.pajak;
       else if(s.includes("kontak")||s.includes("whatsapp")||s.includes("email")||s.includes("telepon"))answer=chatAnswers.kontak;
-      else answer="Terima kasih atas pertanyaannya. Untuk memastikan informasi yang tepat, silakan hubungi tim NFaF melalui WhatsApp +62 813 4260 7637. Asisten ini hanya menjawab pertanyaan umum.";
+      else answer="Terima kasih atas pertanyaannya. Untuk memastikan informasi yang tepat, silakan hubungi tim NFaF melalui WhatsApp +62 813 4260 7637. Asisten ini menyediakan informasi umum mengenai layanan dan kontak NFaF.";
       addBubble(answer);
     }
     $("chatToggle").addEventListener("click",()=>$("chatPanel").classList.toggle("open"));
