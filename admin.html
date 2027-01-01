@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b50"><title>Admin NFaF | Website Manager</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f9;color:#172b46;font-family:Inter,system-ui,sans-serif}
+header{background:#0b2345;color:white;padding:17px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header strong{font-size:18px}header a{color:#f5d77e;text-decoration:none;font-size:13px}
+main{max-width:1200px;margin:24px auto;padding:0 16px}.card{background:white;border:1px solid #e0e7ef;border-radius:18px;padding:22px;box-shadow:0 12px 35px #102b5010;margin-bottom:18px}
+h1{font-size:26px;margin:0 0 8px}p,.muted{color:#66758a;font-size:13px;line-height:1.6}
+input{display:block;width:100%;padding:12px;border:1px solid #d6deea;border-radius:10px;margin:7px 0 13px;font:inherit}
+button{border:0;border-radius:10px;padding:11px 16px;font-weight:750;cursor:pointer;background:#0b2345;color:white}
+.gold{background:#eabf45;color:#172b46}.light{background:white;border:1px solid #cbd5e1;color:#0b2345}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.status{font-size:12px;color:#526174;margin-top:12px}
+iframe{width:100%;height:72vh;border:1px solid #dce3ec;border-radius:14px;background:white}
+[hidden]{display:none!important}.notice{background:#fff7df;padding:12px;border-radius:10px;font-size:12px;color:#6c5415}
+</style></head><body>
+<header><strong>NFaF · Admin Website</strong><a href="index.html" target="_blank">Lihat Website Utama ↗</a></header>
+<main>
+<section class="card" id="loginCard"><h1>Login Administrator</h1><p>Masuk menggunakan akun administrator Firebase Authentication.</p>
+<label>Email administrator</label><input id="email" type="email" autocomplete="username" placeholder="admin@email.com">
+<label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
+<button class="gold" id="login">Masuk</button><div class="status" id="loginStatus">Firebase perlu dikonfigurasi sebelum login.</div></section>
+<section class="card" id="dashboard" hidden>
+<h1>Kelola Website NFaF</h1><p id="identity"></p>
+<div class="notice">Klik “Aktifkan Edit”, lalu ubah teks pada pratinjau website. Untuk mengubah gambar, tautan, atau susunan elemen, gunakan editor kode/HTML website. Setelah selesai, simpan perubahan ke Firebase.</div>
+<div class="actions"><button id="edit" class="gold">Aktifkan Edit</button><button id="save">Simpan Perubahan</button><button id="reload" class="light">Muat Ulang dari Firebase</button><button id="logout" class="light">Keluar</button></div>
+<div class="status" id="status">Memuat website...</div>
+</section>
+<section class="card" id="previewCard" hidden><h1>Pratinjau Website</h1><p>Perubahan langsung terlihat di pratinjau.</p><iframe id="preview" src="index.html" title="Pratinjau website NFaF"></iframe></section>
+</main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "ISI_API_KEY_FIREBASE",
+  authDomain: "ISI_PROJECT_ID.firebaseapp.com",
+  projectId: "ISI_PROJECT_ID",
+  storageBucket: "ISI_PROJECT_ID.appspot.com",
+  messagingSenderId: "ISI_MESSAGING_SENDER_ID",
+  appId: "ISI_APP_ID"
+};
+const configured=!Object.values(firebaseConfig).some(v=>String(v).startsWith("ISI_"));
+const $=id=>document.getElementById(id);
+let auth,db,user,editing=false;
+if(configured){const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);
+onAuthStateChanged(auth,u=>{user=u;$("loginCard").hidden=!!u;$("dashboard").hidden=!u;$("previewCard").hidden=!u;if(u){$("identity").textContent="Login sebagai "+u.email;loadCloud()}})}
+else $("loginStatus").textContent="Isi firebaseConfig pada file admin.html dan index.html terlebih dahulu.";
+$("login").onclick=async()=>{if(!configured)return;$("loginStatus").textContent="Memproses...";try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}catch(e){$("loginStatus").textContent="Login gagal: "+e.message}};
+$("logout").onclick=()=>signOut(auth);
+function frameRoot(){return $("preview").contentDocument?.getElementById("websiteRoot")}
+async function loadCloud(){if(!user)return;try{const snap=await getDoc(doc(db,"website","homepage"));if(snap.exists()&&snap.data().html){const r=frameRoot();if(r)r.innerHTML=snap.data().html;$("status").textContent="Konten Firebase berhasil dimuat."}else $("status").textContent="Belum ada konten cloud. Website awal ditampilkan."}catch(e){$("status").textContent="Gagal memuat: "+e.message}}
+$("preview").addEventListener("load",loadCloud);
+$("reload").onclick=()=>{ $("preview").src="index.html"; $("status").textContent="Memuat ulang..."; };
+$("edit").onclick=()=>{const r=frameRoot();if(!r)return;editing=!editing;r.querySelectorAll("h1,h2,h3,h4,p,span,small,strong,li,a,button,.article-tag,.service-icon,.article-art").forEach(el=>{if(el.children.length===0){if(editing)el.contentEditable="true";else el.removeAttribute("contenteditable")}});$("edit").textContent=editing?"Selesai Edit":"Aktifkan Edit";$("status").textContent=editing?"Mode edit aktif. Klik teks pada pratinjau untuk mengubahnya.":"Mode edit selesai."};
+$("save").onclick=async()=>{if(!user)return;const r=frameRoot();if(!r)return;try{r.querySelectorAll('[contenteditable="true"]').forEach(el=>el.removeAttribute("contenteditable"));editing=false;$("edit").textContent="Aktifkan Edit";await setDoc(doc(db,"website","homepage"),{html:r.innerHTML,updatedAt:serverTimestamp(),updatedBy:user.email});$("status").textContent="Berhasil menyimpan perubahan ke Firebase."}catch(e){$("status").textContent="Gagal menyimpan: "+e.message}};
+</script></body></html>
