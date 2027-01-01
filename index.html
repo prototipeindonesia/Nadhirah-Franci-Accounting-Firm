@@ -1,12 +1,10 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#102b50">
-  <meta name="description" content="Nadhirah & Franci Accounting Firm menyediakan layanan akuntansi, pembukuan, pelaporan keuangan, dan konsultasi bisnis.">
-  <title>NFaF | Nadhirah & Franci Accounting Firm</title>
-  <style>
+<html lang="id"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b50">
+<meta name="description" content="Nadhirah & Franci Accounting Firm menyediakan layanan akuntansi, pembukuan, pelaporan keuangan, dan konsultasi bisnis.">
+<title>NFaF | Nadhirah & Franci Accounting Firm</title>
+<style>
     :root {
       --navy:#0B2345; --navy2:#153B68; --gold:#eabf45; --gold2:#f5d77e;
       --white:#fff; --ink:#1d2b3a; --muted:#66758a; --soft:#f4f7fb;
@@ -138,9 +136,8 @@
       h1{letter-spacing:-1.5px}.section-head{margin-bottom:30px}
     }
   </style>
-</head>
-<body>
-  <div class="topbar">
+</head><body><div id="websiteRoot">
+<div class="topbar">
     <div class="container">
       <span>✦ Kantor Jasa Akuntan Profesional</span>
       <span>Maros, Sulawesi Selatan · +62 813 4260 7637</span>
@@ -150,7 +147,7 @@
     <div class="container nav">
       <a class="brand" href="#beranda" aria-label="NFaF beranda">
         
-        <span class="brand-mark">NFaF</span>
+        <img src="logonfaf.png" alt="Logo NFaF">
         <span class="brand-name">NADHIRAH & FRANCI<small>ACCOUNTING FIRM</small></span>
       </a>
       <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
@@ -194,7 +191,7 @@
     <section id="tentang">
       <div class="container about-grid">
         <div class="about-visual">
-          <div><div class="eyebrow">About NFaF</div><div class="big">NFaF.</div><p>Professional Accounting. Trusted Advisory. Digital Experience.</p></div>
+          <div><div class="eyebrow">About NFaF</div><img src="logonfaf.png" alt="Logo NFaF" style="width:150px;height:110px;object-fit:contain;object-position:left"><p>Professional Accounting. Trusted Advisory. Digital Experience.</p></div>
           <div style="font-size:12px;color:#d8e2ef">NADHIRAH & FRANCI ACCOUNTING FIRM</div>
         </div>
         <div class="about-copy">
@@ -309,7 +306,7 @@
   <footer>
     <div class="container">
       <div class="footer-grid">
-        <div><h3>NFaF.</h3><p><strong style="color:white">Nadhirah & Franci Accounting Firm</strong></p><p>Beyond Accounting, Towards Better Business.</p><p>Kantor Jasa Akuntan · Izin Usaha No. 829/MK/SK.5/2026.</p></div>
+        <div><img src="logonfaf.png" alt="Logo NFaF" style="width:110px;height:70px;object-fit:contain;object-position:left"><p><strong style="color:white">Nadhirah & Franci Accounting Firm</strong></p><p>Beyond Accounting, Towards Better Business.</p><p>Kantor Jasa Akuntan · Izin Usaha No. 829/MK/SK.5/2026.</p></div>
         <div><h4>Navigasi</h4><p><a href="#tentang">Tentang Kami</a></p><p><a href="#layanan">Layanan</a></p><p><a href="#booking">Booking Konsultasi</a></p></div>
         <div><h4>Hubungi Kami</h4><p>+62 813 4260 7637</p><p>nadhirahfranciaccfirm@gmail.com</p><p>Moncongloe, Kabupaten Maros, Sulawesi Selatan</p></div>
       </div>
@@ -330,8 +327,8 @@
   </div>
   <a class="wa-float" href="https://wa.me/6281342607637" target="_blank" rel="noopener" aria-label="WhatsApp NFaF">◉</a>
   <div class="toast" id="toast"></div>
-
-  <script>
+</div>
+<script>
     const WA_NUMBER = "6281342607637";
     const $ = (id) => document.getElementById(id);
     const money = (n) => new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n);
@@ -374,5 +371,32 @@
     $("chatForm").addEventListener("submit",e=>{e.preventDefault();const q=$("chatText").value.trim();if(!q)return;addBubble(q,"user");$("chatText").value="";answerQuestion(q)});
     document.querySelectorAll(".quick-questions button").forEach(b=>b.addEventListener("click",()=>{const q=b.dataset.q;addBubble(b.textContent,"user");answerQuestion(q)}));
   </script>
-</body>
-</html>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "ISI_API_KEY_FIREBASE",
+  authDomain: "ISI_PROJECT_ID.firebaseapp.com",
+  projectId: "ISI_PROJECT_ID",
+  storageBucket: "ISI_PROJECT_ID.appspot.com",
+  messagingSenderId: "ISI_MESSAGING_SENDER_ID",
+  appId: "ISI_APP_ID"
+};
+const configured = !Object.values(firebaseConfig).some(v => String(v).startsWith("ISI_"));
+if (configured) {
+  try {
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const snap = await getDoc(doc(db, "website", "homepage"));
+    if (snap.exists() && snap.data().html) {
+      document.getElementById("websiteRoot").innerHTML = snap.data().html;
+      // Restore simple interactions after dynamic content refresh.
+      const menu=document.getElementById("menuBtn"), links=document.getElementById("navlinks");
+      if(menu && links) menu.addEventListener("click",()=>links.classList.toggle("open"));
+      document.querySelectorAll("#navlinks a").forEach(a=>a.addEventListener("click",()=>links?.classList.remove("open")));
+    }
+  } catch (e) { console.error("Firebase content load:", e); }
+}
+</script>
+
+</body></html>
